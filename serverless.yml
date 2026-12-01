@@ -29,7 +29,7 @@ plugins:
 
 package:
   individually: true
-  exclude:
-    - node_modules/**
-    - .env
-    - .env.*
+  patterns:
+    - "!node_modules/**"
+    - "!.env"
+    - "!.env.*"

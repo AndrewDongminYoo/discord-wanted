@@ -28,11 +28,11 @@ Jest is configured in `package.json`; invoke it directly with `yarn jest --runIn
 `src/dependency-consumers.test.ts` checks the Istanbul YAML loader and Serverless's installed Undici API with synthetic fixtures and a network-disabled dispatcher.
 These offline checks do not verify live provider acceptance, command registration, or deployment behavior.
 
-Use Node.js `22.23.3` from `.nvmrc` and Yarn Classic `1.22.22`, matching the CI package-manager setup.
+Use Node.js `24.22.3` from `.nvmrc` and Yarn Classic `1.22.22`, matching the CI package-manager setup.
 After dependency changes, verify `yarn install --frozen-lockfile --non-interactive` and the three CI checks above.
 TypeScript stays on `6.0.3` because the current `typescript-eslint` peer range is below `6.1.0` and `ts-jest` requires a version below `7`.
 Run `trunk check --all --no-fix --jobs=2` for the full configured quality gate.
-Trunk manages Node.js `24.22.1` for Renovate `44.190.2`, whose engine range is `^24.11.0`; the application and CI stay on Node.js 22.
+Trunk manages Node.js `24.22.1` for Renovate `44.190.2`, whose engine range is `^24.11.0`; the application and CI use Node.js 24 from `.nvmrc`.
 TruffleHog uses `--no-verification` to keep secret detection offline; its JSON-to-SARIF parser must continue reporting unverified findings.
 `osv-scanner.toml` accepts the unpatched `GHSA-gcqx-w48m-w2h4` advisory only for the reviewed Jest development dependency on `deepmerge@4.3.1`.
 The risk remains unresolved and must be re-evaluated when a patch, parent dependency, or consumer scope changes.
@@ -83,6 +83,6 @@ Each integration has its own `JobInfoDisplay` class extending `IJobInfoDisplay`,
 
 ## Deployment
 
-Runs on AWS Lambda (Node.js 22.x, `ap-northeast-2` region) behind HTTP API Gateway.
+Runs on AWS Lambda (Node.js 24.x, `ap-northeast-2` region) behind HTTP API Gateway.
 `serverless-http` wraps the Express app as a Lambda handler.
 The `serverless.yml` sets `NODE_ENV=production` automatically.

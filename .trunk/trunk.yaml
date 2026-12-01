@@ -43,7 +43,7 @@ lint:
     - renovate
   enabled:
     - actionlint@1.7.12
-    - checkov@3.4.11
+    - checkov@3.4.12
     - cspell@10.6.0
     - eslint@10.16.0
     - git-diff-check

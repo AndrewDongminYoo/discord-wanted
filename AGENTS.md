@@ -35,11 +35,11 @@ Run `yarn eslint .`, `yarn tsc --noEmit`, and `yarn jest --runInBand` before sub
 
 ## Toolchain
 
-Use Node.js `22.23.3` from `.nvmrc` and Yarn Classic `1.22.22`, matching the CI package-manager setup.
+Use Node.js `24.22.3` from `.nvmrc` and Yarn Classic `1.22.22`, matching the CI package-manager setup.
 Generate dependency changes with Yarn, then verify `yarn install --frozen-lockfile --non-interactive`.
 Keep TypeScript on the supported `6.0.3` line while `typescript-eslint` requires TypeScript below `6.1.0` and `ts-jest` requires TypeScript below `7`.
 Run `trunk check --all --no-fix --jobs=2` for the complete configured quality gate.
-Trunk uses its own Node.js `24.22.1` runtime because Renovate `44.190.2` requires Node.js `^24.11.0`; the application and CI remain on Node.js 22.
+Trunk uses its own Node.js `24.22.1` runtime because Renovate `44.190.2` requires Node.js `^24.11.0`; the application and CI use Node.js 24 from `.nvmrc`.
 TruffleHog scans offline with `--no-verification --no-update`; preserve its SARIF result contract and do not add `--only-verified`, which would hide unverified offline findings.
 `osv-scanner.toml` records the unresolved `GHSA-gcqx-w48m-w2h4` advisory in Jest's development-only `deepmerge@4.3.1` dependency.
 Re-evaluate that exception when a patch, parent dependency, or consumer scope changes; a configured scanner pass does not mean the package is fixed.

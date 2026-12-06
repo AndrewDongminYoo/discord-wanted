@@ -1,7 +1,5 @@
 # Discord-wanted 🚀
 
-<!-- cspell:words GHSA-gcqx-w48m-w2h4 -->
-
 🎯 **당신의 *Wanted!***
 
 파편화된 수많은 공고들을 한 곳에서 깔끔하게 모아보세요, 바로 당신의 Discord에서!
@@ -127,8 +125,6 @@ They check request construction, result mapping, transport failures, and depende
 Trunk manages its own Node.js `24.22.1` runtime for Renovate `44.190.2`, which requires Node.js `^24.11.0`.
 The application and CI use Node.js 24 from `.nvmrc`.
 TruffleHog uses offline detection with `--no-verification` and keeps unverified findings visible.
-The OSV configuration records one unresolved, unpatched advisory in Jest's development dependency on `deepmerge@4.3.1` (`GHSA-gcqx-w48m-w2h4`).
-Re-evaluate it when a patch, parent dependency, or consumer scope changes.
 
 ---
 

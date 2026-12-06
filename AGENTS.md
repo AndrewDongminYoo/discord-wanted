@@ -1,6 +1,6 @@
 # Repository Guidelines
 
-<!-- cspell:words SARIF GHSA-gcqx-w48m-w2h4 -->
+<!-- cspell:words SARIF -->
 
 ## Project Structure & Module Organization
 
@@ -41,8 +41,6 @@ Keep TypeScript on the supported `6.0.3` line while `typescript-eslint` requires
 Run `trunk check --all --no-fix --jobs=2` for the complete configured quality gate.
 Trunk uses its own Node.js `24.22.1` runtime because Renovate `44.190.2` requires Node.js `^24.11.0`; the application and CI use Node.js 24 from `.nvmrc`.
 TruffleHog scans offline with `--no-verification --no-update`; preserve its SARIF result contract and do not add `--only-verified`, which would hide unverified offline findings.
-`osv-scanner.toml` records the unresolved `GHSA-gcqx-w48m-w2h4` advisory in Jest's development-only `deepmerge@4.3.1` dependency.
-Re-evaluate that exception when a patch, parent dependency, or consumer scope changes; a configured scanner pass does not mean the package is fixed.
 
 ## Commit & Pull Request Guidelines
 

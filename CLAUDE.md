@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-<!-- cspell:words SARIF GHSA-gcqx-w48m-w2h4 -->
+<!-- cspell:words SARIF -->
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
@@ -34,8 +34,6 @@ TypeScript stays on `6.0.3` because the current `typescript-eslint` peer range i
 Run `trunk check --all --no-fix --jobs=2` for the full configured quality gate.
 Trunk manages Node.js `24.22.1` for Renovate `44.190.2`, whose engine range is `^24.11.0`; the application and CI use Node.js 24 from `.nvmrc`.
 TruffleHog uses `--no-verification` to keep secret detection offline; its JSON-to-SARIF parser must continue reporting unverified findings.
-`osv-scanner.toml` accepts the unpatched `GHSA-gcqx-w48m-w2h4` advisory only for the reviewed Jest development dependency on `deepmerge@4.3.1`.
-The risk remains unresolved and must be re-evaluated when a patch, parent dependency, or consumer scope changes.
 
 
 Run `python3 -B .trunk/configs/tests/test_trufflehog_to_sarif.py` for 17 standard-library filesystem-reader regressions.
